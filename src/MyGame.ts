@@ -18,7 +18,7 @@ class MyGame extends Game {
         if (this.x > 800) {
             this.posX = -1;
         }
-        else if (this.x < 0) { 
+        else if (this.x < 0) {
             this.posX = 1;
         }
 
