@@ -2,41 +2,80 @@
 
 import { Game, GameFramework } from "./index.js";
 
+class Rectangle {
+    private x : number;
+    private y : number;
+    public constructor(x: number, y: number) {
+        this.x = x;
+        this.y = y;  
+    }  
+
+    public update(deltaTime: number): void {
+        this.x += deltaTime * 50;
+        this.y += deltaTime * 50;
+    }
+
+    public render(ctx: CanvasRenderingContext2D): void {
+        ctx.fillStyle = "green";
+        ctx.fillRect(this.x, this.y, 50, 50);
+    }
+}
+
+class Circle {
+    private x : number;
+    private y : number;
+    public constructor(x: number, y: number) {
+        this.x = x;
+        this.y = y;  
+    }  
+
+    public update(deltaTime: number): void {
+        this.x += deltaTime * 50;
+        this.y += deltaTime * 50;
+    }
+
+    public render(ctx: CanvasRenderingContext2D): void {
+        ctx.fillStyle = "green";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 25, 0, 2 * Math.PI);
+        ctx.fill();
+    }
+}
+
 // start using objects
 class MyGame extends Game {
-    private x: number = 0;
-    private y: number = 0;
-    private posX: number = 1;
-    private posY: number = 1;
-
+    private rectangles: Rectangle[] = [];
+    private circles: Circle[] = [];
+    
     init(): void {
-
+        this.rectangles.push(new Rectangle(100, 100));
+        this.circles.push(new Circle(200, 200));
+        this.circles.push(new Circle(300, 300));
     }
 
     update(deltaTime: number): void {
         console.log("Delta Time" + deltaTime);
-        if (this.x > 800) {
-            this.posX = -1;
+        for (const rectangle of this.rectangles) {
+            rectangle.update(deltaTime);
         }
-        else if (this.x < 0) {
-            this.posX = 1;
+        for (const circle of this.circles) {
+            circle.update(deltaTime);
         }
-
-        if (this.y > 600) {
-            this.posY = -1;
-        }
-        else if (this.y < 0) {
-            this.posY = 1;
-        }
-        this.x += deltaTime * 100 * this.posX;
-        this.y += deltaTime * 50 * this.posY;
     }
 
     render(ctx: CanvasRenderingContext2D): void {
         //ctx.clearRect(0, 0, 800, 600); // Clear the canvas
-        ctx.fillStyle = "green";
-        ctx.fillRect(this.x, this.y, 10, 50); // Draw a rectangle at the current position
+        for (const rectangle of this.rectangles) {
+            rectangle.render(ctx);  
+        }
+        for (const circle of this.circles) {
+            circle.render(ctx);
+        }
     }
+
+    onMouseClick(x: number, y: number): void {
+        console.log(`Mouse clicked at: (${x}, ${y})`);
+        }
 }
 
 const game = new MyGame();
