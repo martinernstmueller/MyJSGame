@@ -57,7 +57,7 @@ describe("MyGame", () => {
         game.render(ctx);
 
         expect(ctx.fillRect).toHaveBeenCalledTimes(1);
-        expect(ctx.arc).toHaveBeenCalledTimes(2);
+        expect(ctx.arc).toHaveBeenCalledTimes(3);
     });
 
     it("updates every shape", () => {
