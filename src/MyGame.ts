@@ -2,7 +2,7 @@
 
 import { Game, GameFramework } from "./index.js";
 
-class Rectangle {
+export class Rectangle {
     private x : number;
     private y : number;
     public constructor(x: number, y: number) {
@@ -21,7 +21,7 @@ class Rectangle {
     }
 }
 
-class Circle {
+export class Circle {
     private x : number;
     private y : number;
     public constructor(x: number, y: number) {
@@ -43,7 +43,7 @@ class Circle {
 }
 
 // start using objects
-class MyGame extends Game {
+export class MyGame extends Game {
     private rectangles: Rectangle[] = [];
     private circles: Circle[] = [];
     
@@ -51,6 +51,7 @@ class MyGame extends Game {
         this.rectangles.push(new Rectangle(100, 100));
         this.circles.push(new Circle(200, 200));
         this.circles.push(new Circle(300, 300));
+        this.circles.push(new Circle(300, 400));
     }
 
     update(deltaTime: number): void {
@@ -78,7 +79,12 @@ class MyGame extends Game {
         }
 }
 
-const game = new MyGame();
-const framework = new GameFramework(game, 800, 600, "canvas");
-framework.start();
-console.log("test");
+export function startMyGame(): void {
+    const game = new MyGame();
+    const framework = new GameFramework(game, 800, 600, "canvas");
+    framework.start();
+}
+
+if (typeof document !== "undefined") {
+    startMyGame();
+}
