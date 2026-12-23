@@ -64,7 +64,7 @@ describe("MyGame", () => {
         const game = new MyGame();
         game.init();
 
-        game.update(1);
+        game.update(0);
 
         const ctx = createMockContext();
         game.render(ctx);
